@@ -1,13 +1,13 @@
 # Card Fraud Detection
 
-A small Flask web application that uses a trained Random Forest classifier to classify a transaction from the 30 features in the Credit Card Fraud Detection dataset.
+A Flask web application that uses a trained Random Forest classifier to classify a transaction using the 30 features in the Credit Card Fraud Detection dataset.
 
 ## Project structure
 
 ```
 backend/
   app.py
-  fraud_model.pkl
+  fraud_model.pkl   # add your trained model here (not committed)
 frontend/
   index.html
   style.css
@@ -17,7 +17,7 @@ requirements.txt
 
 ## Requirements
 
-Use Python 3.10 or 3.11 for the smoothest compatibility with the saved scikit-learn model. The model was serialized with scikit-learn 1.6.1.
+Use Python 3.10 or 3.11. The supplied model was serialized with scikit-learn 1.6.1, so install that version to avoid version-mismatch issues.
 
 ## Run locally
 
@@ -29,23 +29,20 @@ Use Python 3.10 or 3.11 for the smoothest compatibility with the saved scikit-le
    pip install -r requirements.txt
    ```
 
-4. Start the app from the repository root:
+4. Copy your trained `fraud_model.pkl` file into the `backend/` folder. The model is not included in this public repository.
+5. Start the app from the repository root:
 
    ```bash
    python backend/app.py
    ```
 
-5. Open http://127.0.0.1:5000 in your browser.
+6. Open http://127.0.0.1:5000 in your browser.
 
-The API also provides a health check at `/health` and accepts JSON predictions at `/predict`.
+The API provides a health check at `/health` and accepts JSON predictions at `/predict`. It expects all 30 numeric features: `Time`, `V1` through `V28`, and `Amount`.
 
-## Input format
+## Dataset and model
 
-The prediction endpoint expects all 30 numeric features: `Time`, `V1` through `V28`, and `Amount`.
-
-## Dataset
-
-The original CSV dataset and local virtual environment are intentionally not included in this repository. Do not commit the large dataset or your local `venv` folder.
+The original CSV dataset, trained model binary, and local virtual environment are intentionally excluded from this repository. Do not commit the large dataset or your local `venv`. The application will show a clear error if the model file has not been placed in `backend/`.
 
 ## Important note
 
