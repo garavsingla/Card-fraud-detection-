@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Card Fraud Detection</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">MACHINE LEARNING PROJECT</p>
+      <h1>Card Fraud Detection</h1>
+      <p class="intro">Enter the 30 transaction features to get a prediction from the trained Random Forest model.</p>
+    </header>
+    <form id="prediction-form">
+      <div class="section-heading"><h2>Transaction features</h2><span>30 numeric inputs</span></div>
+      <div id="fields" class="fields"></div>
+      <div class="actions">
+        <button type="reset" class="secondary">Reset values</button>
+        <button type="submit" id="submit-button">Check transaction</button>
+      </div>
+    </form>
+    <section id="result" class="result hidden" aria-live="polite"></section>
+    <p class="note">Educational demonstration only. Do not use this prediction as the sole basis for real financial decisions.</p>
+  </main>
+  <script src="/static/script.js"></script>
+</body>
+</html>
